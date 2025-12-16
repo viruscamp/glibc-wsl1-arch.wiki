@@ -4,7 +4,6 @@ working [glibc-2.41-r65](https://archive.archlinux.org/packages/g/glibc/glibc-2.
 https://github.com/microsoft/WSL/issues/2595  
 https://github.com/microsoft/WSL/issues/13378  
 fix: [OneBlue said in 2025-10-11](https://github.com/microsoft/WSL/issues/13378#issuecomment-3392573154)  
-> We have merged a WSL1 change that implement that IOCTL alongside TCSETSW2, TCSETSF2 and TCSETS2. The change will ship via the Windows Insider builds.  
 
 2. memfd_create  
 https://github.com/microsoft/WSL/issues/3542  
@@ -30,6 +29,9 @@ working glibc-2.33-3
 https://github.com/yuk7/ArchWSL/issues/190  
 https://aur.archlinux.org/cgit/aur.git/tree/glibc-linux4.patch?h=glibc-linux4  
 fix: The official glibc-2.38 reported to work in WSL1  
+
+<details>
+<summary>unsupported SYSCALLS</summary>
 ```
 # define __ASSUME_TIME64_SYSCALLS 0
 # define NO_ASSUME_TIME64_SYSCALLS 1
@@ -57,3 +59,4 @@ semtimedop_syscall (semid, sops, nsops, timeout)
 # define __ASSUME_FACCESSAT2 0
 faccessat2
 ```
+</details>
